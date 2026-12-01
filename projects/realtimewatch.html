@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Real-Time Watch</title>
+	<style>
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			min-height: 100vh;
+			display: grid;
+			place-items: center;
+			background: #10131a;
+			color: #f4f7fb;
+			font-family: Arial, sans-serif;
+		}
+		.watch {
+			width: min(90vw, 420px);
+			padding: 34px 24px;
+			text-align: center;
+			border: 10px solid #2b303a;
+			border-radius: 28px;
+			background: #171b24;
+			box-shadow: 0 18px 45px #0008, inset 0 0 0 2px #596171;
+		}
+		.label { margin: 0 0 14px; color: #8e9bb0; letter-spacing: .2em; text-transform: uppercase; font-size: .75rem; }
+		#time { font-size: clamp(2.8rem, 13vw, 5rem); font-weight: 700; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+		#date { margin-top: 12px; color: #b8c1cf; font-size: 1rem; }
+	</style>
+</head>
+<body>
+	<main class="watch" aria-label="Real-time digital watch">
+		<p class="label">Local time</p>
+		<div id="time" aria-live="polite"></div>
+		<div id="date"></div>
+	</main>
+
+	<script>
+		const time = document.getElementById('time');
+		const date = document.getElementById('date');
+
+		function updateWatch() {
+			const now = new Date();
+			time.textContent = now.toLocaleTimeString([], {
+				hour: '2-digit', minute: '2-digit', second: '2-digit'
+			});
+			date.textContent = now.toLocaleDateString([], {
+				weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+			});
+		}
+
+		updateWatch();
+		setInterval(updateWatch, 1000);
+	</script>
+</body>
+</html>
