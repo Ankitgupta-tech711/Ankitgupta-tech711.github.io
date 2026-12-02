@@ -2,6 +2,27 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
+/* ---------- Theme toggle (auto by default, remembers the visitor's choice) ---------- */
+(() => {
+  const root = document.documentElement;
+  const btn = $(".theme-btn");
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : media.matches;
+  function paint() {
+    const dark = isDark();
+    root.classList.toggle("is-dark", dark);
+    btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  }
+  btn.addEventListener("click", () => {
+    const next = isDark() ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+  media.addEventListener("change", paint);
+  paint();
+})();
+
 /* ---------- Scroll reveal (staggered within each group) ---------- */
 $$(".cases, .caps, .principles, .timeline").forEach((group) => {
   $$(".reveal", group).forEach((el, i) => el.style.setProperty("--d", `${i * 0.08}s`));
