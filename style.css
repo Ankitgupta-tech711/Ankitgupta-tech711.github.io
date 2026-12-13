@@ -184,17 +184,16 @@ ul, ol { list-style: none; }
 .mock-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--border); font: 11px var(--mono); color: var(--subtle); }
 .mock-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
 .mock-bar span { margin-left: 10px; }
-.mock-body { padding: 14px; display: grid; gap: 12px; }
-.mock-hero { height: 72px; border-radius: 8px; background: linear-gradient(120deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 55%, var(--surface)) 100%); opacity: .85; }
-.mock-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.mock-grid b { height: 64px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); position: relative; }
-.mock-grid b::after { content: ""; position: absolute; left: 8px; right: 30%; bottom: 8px; height: 6px; border-radius: 3px; background: var(--border); }
+.mock-shot { display: block; width: 100%; height: auto; }
 
 .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: calc(var(--radius) + 6px); padding: 32px;
   transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s;
 }
+.card-shot { margin: -32px -32px 24px; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--border); border-radius: calc(var(--radius) + 5px) calc(var(--radius) + 5px) 0 0; background: var(--bg); }
+.card-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.card:hover .card-shot img { transform: scale(1.03); }
 .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
 
 /* ---------- Capabilities ---------- */
@@ -263,6 +262,7 @@ ul, ol { list-style: none; }
   .facts div, .facts div + div { padding: 18px 0; border-left: 0; border-bottom: 1px solid var(--border); }
   .section { padding: 72px 0; }
   .card { padding: 24px; }
+  .card-shot { margin: -24px -24px 20px; }
   .featured h3 { font-size: 26px; }
   .case-visual { padding: 18px; }
   .t-item { grid-template-columns: 1fr; gap: 6px; padding: 24px 0; }
